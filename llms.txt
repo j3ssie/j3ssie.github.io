@@ -6,11 +6,21 @@ Recognized by Google, Apple, Microsoft, Netflix, Yahoo, StackOverflow, Alibaba, 
 
 Open to collaboration on security research, offensive automation tools, and attack surface management projects.
 
+## Achievements
+
+- Reached [#2 on Bugcrowd globally](https://x.com/j3ssie/status/2133078324738150723) within 2 weeks in December 2026 with [Gimorra](https://gimorra.vigolium.com/), an autonomous agent.
+- Presented at [Black Hat Asia Arsenal 2023](https://www.blackhat.com/asia-23/arsenal/schedule/#build-your-own-reconnaissance-system-with-osmedeus-workflow-engine-31002), showing how to build a custom attack surface mapping system with my open-source project [Osmedeus](https://github.com/j3ssie/osmedeus).
+- Authored a custom BCheck (Burp Suite scan check) [featured by PortSwigger](https://x.com/Burp_Suite/status/1760304688417632618), included in the official [BChecks](https://portswigger.net/blog/whats-new-with-bchecks) community catalog.
+- Recognized by the U.S. Department of Defense Vulnerability Disclosure Program (VDP) as [Researcher of the Month (Aug 2019)](https://x.com/DC3VDP/status/1170040288494141442).
+- Top P1 researcher on [Bugcrowd](https://bugcrowd.com/h/j3ssie) in [Q3 2019](https://www.bugcrowd.com/blog/congratulations-to-our-top-p1-researchers-in-q3-2019/) and Q2 2020.
+- Ranked among the top 3 researchers in Vietnam on [HackerOne](https://hackerone.com/j3ssie) in [2021](https://hackerone.com/leaderboard/country?year=2021).
+- Identified and responsibly disclosed vulnerabilities in [Jenkins (CVE-2020-2096)](https://www.jenkins.io/security/advisory/2020-01-15/) and [esm.sh (CVE-2025-59341, CVE-2025-59342)](https://github.com/esm-dev/esm.sh/security/advisories/GHSA-49pv-gwxp-532r).
+
 ## Projects
 
 - [Gimorra](https://gimorra.vigolium.com/): An autonomous offensive security agent.
-- [Vigolium](https://www.vigolium.com/): High-fidelity vulnerability scanner with native scan precision and agentic scan intelligence. 1.1k+ GitHub stars.
-- [Osmedeus](https://www.osmedeus.org/): A modern orchestration engine for security. 6.6k+ GitHub stars.
+- [Vigolium](https://www.vigolium.com/): High-fidelity vulnerability scanner with native scan precision and agentic scan intelligence. 1.2k+ GitHub stars.
+- [Osmedeus](https://www.osmedeus.org/): A modern orchestration engine for security. 6.7k+ GitHub stars.
 - [Jaeles](https://github.com/jaeles-project/jaeles): The Swiss Army knife for automated web application testing. 2.3k+ GitHub stars.
 - [Metabigor](https://github.com/j3ssie/metabigor): OSINT power without API key hassle. 1.8k+ GitHub stars.
 
