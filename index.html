@@ -17,6 +17,39 @@
 <meta name="twitter:description" content="Senior Security Engineer and creator of Gimorra, Vigolium, Osmedeus, Metabigor, and Jaeles.">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#161210" media="(prefers-color-scheme: dark)">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Jessie Ho",
+  "alternateName": [
+    "j3ssie",
+    "Ai Ho"
+  ],
+  "url": "https://j3ssie.github.io/",
+  "image": "https://avatars.githubusercontent.com/u/23289085",
+  "jobTitle": "Senior Security Engineer",
+  "worksFor": {
+    "@type": "Organization",
+    "name": "TikTok (ByteDance)"
+  },
+  "sameAs": [
+    "https://github.com/j3ssie",
+    "https://x.com/j3ssie",
+    "https://www.linkedin.com/in/jessie-aiho/",
+    "https://hackerone.com/j3ssie",
+    "https://bugcrowd.com/h/j3ssie"
+  ],
+  "award": [
+    "Reached #2 on Bugcrowd globally within 2 weeks in December 2026 with Gimorra, an autonomous agent",
+    "Presented at Black Hat Asia Arsenal 2023, showing how to build a custom attack surface mapping system with my open-source project Osmedeus",
+    "Authored a custom BCheck (Burp Suite scan check) featured by PortSwigger, included in the official BChecks community catalog",
+    "Recognized by the U.S. Department of Defense Vulnerability Disclosure Program (VDP) as Researcher of the Month (Aug 2019)",
+    "Top P1 researcher on Bugcrowd in Q3 2019 and Q2 2020",
+    "Ranked among the top 3 researchers in Vietnam on HackerOne in 2021"
+  ]
+}
+</script>
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt">
@@ -65,8 +98,8 @@
     --mono: ui-monospace, "SF Mono", Menlo, monospace;
     --measure: clamp(38rem, calc(38rem + (100vw - 90rem) * .2667), 46rem);
     --icon: 3rem;
-    --radius: .75rem;
     --ease: cubic-bezier(.16, 1, .3, 1);
+    --dark: 0;
     color-scheme: light;
   }
   /* dark theme (Ghostty) */
@@ -97,6 +130,7 @@
       --c-cyan: #aec9ba;
       --shadow-icon: 0 0 0 .5px #decfc41a, 0 1px 1px -.5px #0003, 0 2px 2px -1px #0003, 0 4px 4px -2px #0003, 0 8px 8px -4px #00000029, 0 12px 12px -6px #0000001f;
       --shadow-lift: 0 0 0 .5px #decfc433, 0 6px 16px #0000004d, 0 2px 6px #00000059;
+      --dark: 1;
       color-scheme: dark;
     }
   }
@@ -126,6 +160,7 @@
     --c-cyan: #aec9ba;
     --shadow-icon: 0 0 0 .5px #decfc41a, 0 1px 1px -.5px #0003, 0 2px 2px -1px #0003, 0 4px 4px -2px #0003, 0 8px 8px -4px #00000029, 0 12px 12px -6px #0000001f;
     --shadow-lift: 0 0 0 .5px #decfc433, 0 6px 16px #0000004d, 0 2px 6px #00000059;
+    --dark: 1;
     color-scheme: dark;
   }
 
@@ -200,7 +235,7 @@
     box-shadow: 0 0 0 1.5px var(--accent), 0 0 14px color-mix(in srgb, var(--accent) 70%, transparent), 0 0 32px color-mix(in srgb, var(--accent) 35%, transparent);
   }
   @media (hover: none) {
-    .icon { animation: glow 3.2s ease-in-out infinite; }
+    .icon, .js .icon.rv.in { animation: glow 3.2s ease-in-out infinite; }
   }
   @keyframes glow {
     0%, 100% { box-shadow: var(--shadow-icon); }
@@ -209,7 +244,7 @@
   .icon img { width: 100%; height: 100%; object-fit: cover; }
   .topbar .icon { --icon: 2.25rem; }
 
-  .nav { display: flex; flex-direction: column; gap: 1.75rem; padding-top: 1.75rem; font-size: .875rem; letter-spacing: -.01em; line-height: 1.2; }
+  .nav { position: relative; display: flex; flex-direction: column; gap: 1.75rem; padding-top: 1.75rem; font-size: .875rem; letter-spacing: -.01em; line-height: 1.2; }
   .nav h2 { font-size: inherit; font-weight: 400; color: var(--muted); padding-bottom: .75rem; }
   .nav ul { list-style: none; }
   .nav a {
@@ -221,21 +256,16 @@
   }
   .nav a:hover { color: var(--ink); }
   .nav a[aria-current="true"] { color: var(--ink); }
-  .nav a::before {
-    content: "";
+  .nav-dot {
     position: absolute;
     left: -.75rem;
-    top: 50%;
+    top: -2px;
     width: 4px;
     height: 4px;
-    margin-top: -2px;
-    border-radius: 50%;
+    border-radius: 999px;
     background: var(--accent);
-    opacity: 0;
-    transform: scale(0);
-    transition: opacity .2s, transform .35s var(--ease);
+    transition: transform .3s var(--ease);
   }
-  .nav a[aria-current="true"]::before { opacity: 1; transform: scale(1); }
   .nav .ext::after { content: " ↗"; color: var(--muted); font-size: .8em; }
 
   .theme-btn {
@@ -251,18 +281,29 @@
     transition: color .1s, background-color .1s;
   }
   .theme-btn:hover { color: var(--ink); background: var(--wash); }
-  .theme-btn svg { width: 14px; height: 14px; transition: transform .5s var(--ease); }
-  .theme-btn:hover svg { transform: rotate(40deg); }
+  .theme-btn:active { transform: scale(.97); }
+  .theme-icon { display: grid; width: 14px; height: 14px; transition: transform .3s var(--ease); }
+  .theme-btn:hover .theme-icon { transform: rotate(20deg); }
+  .theme-icon svg {
+    grid-area: 1 / 1;
+    width: 14px;
+    height: 14px;
+    opacity: var(--on);
+    transform: rotate(calc((var(--on) - 1) * 90deg)) scale(calc(.5 + .5 * var(--on)));
+    filter: blur(calc((1 - var(--on)) * 3px));
+    transition: opacity .25s ease, transform .3s var(--ease), filter .25s ease;
+  }
   .sidebar .theme-btn { margin-top: 2rem; align-self: flex-start; }
   .topbar .theme-btn { margin-left: 0; padding: .375rem; }
-  .topbar .theme-btn span { display: none; }
-  .sun { display: none; }
-  :root[data-theme="dark"] .sun { display: block; }
-  :root[data-theme="dark"] .moon { display: none; }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) .sun { display: block; }
-    :root:not([data-theme="light"]) .moon { display: none; }
-  }
+  .topbar .theme-label { display: none; }
+  /* --on is 1 for the icon that is showing, 0 for the other */
+  .sun { --on: var(--dark); }
+  .moon { --on: calc(1 - var(--dark)); }
+
+  /* theme wipe: the new theme spreads from the toggle (see script) */
+  ::view-transition { pointer-events: none; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+  .theme-wipe body, .theme-wipe body *:not(.theme-icon, .theme-icon svg) { transition: none !important; }
 
   /* ---------- article ---------- */
   .article { color: var(--soft); text-wrap: pretty; }
@@ -311,7 +352,7 @@
     to { -webkit-mask-position: calc(100% + 160px) 0; mask-position: calc(100% + 160px) 0; }
   }
 
-  .article p { margin-top: 1rem; }
+  .article :where(p) { margin-top: 1rem; }
   .article strong, .article .name { font-weight: inherit; color: var(--ink); }
   .article p a, .article .inline-link {
     color: var(--ink);
@@ -358,12 +399,15 @@
   @media (max-width: 40rem) { .projects-pair { grid-template-columns: 1fr; } }
 
   .card {
+    /* concentric corners: outer radius = inner radius + padding + border */
+    --tile-radius: .5rem;
+    --pad: .75rem;
     position: relative;
     display: flex;
-    gap: 1rem;
+    gap: .875rem;
     align-items: flex-start;
-    padding: 1rem;
-    border-radius: calc(var(--radius) + .25rem);
+    padding: var(--pad);
+    border-radius: calc(var(--tile-radius) + var(--pad) + 1px);
     background:
       linear-gradient(var(--surface), var(--surface)) padding-box,
       linear-gradient(to bottom, var(--edge-top), var(--edge-bottom)) border-box;
@@ -380,7 +424,7 @@
     display: block;
     width: 2.75rem;
     height: 2.75rem;
-    border-radius: 22.5%;
+    border-radius: var(--tile-radius);
     background: var(--paper);
     box-shadow: var(--shadow-icon);
     overflow: hidden;
@@ -389,7 +433,7 @@
     transition: box-shadow .3s ease;
   }
   .card-tile img { width: 100%; height: 100%; object-fit: cover; }
-  .card-tile.pad { padding: .3rem; background: #ffffff; }
+  .card-tile.pad { padding: .3rem; background: var(--tile); }
   .card-tile.pad img { object-fit: contain; }
   .card:hover .card-tile, .card:focus-visible .card-tile, .card:has(.card-link:focus-visible) .card-tile {
     animation: logo-glow 1.8s ease-in-out infinite;
@@ -405,8 +449,8 @@
     display: inline-block;
     border-radius: 999px;
     background: var(--wash);
-    padding: .1rem .55rem;
-    font-size: .8125rem;
+    padding: .05rem .45rem;
+    font-size: .75rem;
     color: var(--soft);
     font-variant-numeric: tabular-nums;
   }
@@ -437,15 +481,23 @@
     font-size: .7rem;
     color: var(--soft);
     opacity: 0;
-    transform: translateY(-3px);
+    transform: translateY(-3px) scale(.9);
+    transform-origin: 1.25rem 0;
     pointer-events: none;
     transition: opacity .14s ease, transform .2s var(--ease);
   }
   .repo-tip svg { width: 11px; height: 11px; color: var(--ink); flex-shrink: 0; }
   @media (hover: hover) {
-    .repo-wrap:hover .repo-tip { opacity: 1; transform: translateY(0); }
+    .repo-wrap:hover .repo-tip { opacity: 1; transform: none; transition-delay: .3s; }
+    /* once one tooltip has opened, its neighbours open instantly */
+    .projects.tips-warm .repo-tip { transition-delay: 0s; }
   }
-  .pill-star:focus-visible + .repo-tip { opacity: 1; transform: translateY(0); }
+  .pill-star:focus-visible + .repo-tip { opacity: 1; transform: none; transition-delay: 0s; }
+
+  /* rolling star counts: the real digit holds the space, the column rolls over it */
+  .roll { position: relative; display: inline-block; clip-path: inset(0); }
+  .roll > i { opacity: 0; font-style: normal; }
+  .roll > b { position: absolute; top: 0; left: 0; font-weight: inherit; white-space: pre; }
   .pill-prop {
     display: inline-flex;
     align-items: center;
@@ -482,29 +534,56 @@
   }
   .card:hover .watermark { opacity: .14; filter: grayscale(.2); transform: translateY(-4px); }
 
+  /* ---------- achievements (collapsed) ---------- */
+  #achievements { padding-top: 2.5rem; }
+  .more summary { display: inline-flex; align-items: center; gap: .375rem; cursor: pointer; list-style: none; }
+  .more summary::-webkit-details-marker { display: none; }
+  .more h2 { padding-top: 0; }
+  .chev { width: 14px; height: 14px; color: var(--muted); transition: transform .25s var(--ease), color .1s; }
+  .more summary:hover .chev { color: var(--ink); }
+  .more[open] .chev { transform: rotate(90deg); }
+  .more ul { padding: 1rem 0 0 1.125rem; }
+  .more li + li { margin-top: .5rem; }
+  .more li::marker { color: var(--muted); }
+  @media (prefers-reduced-motion: no-preference) {
+    .more { interpolate-size: allow-keywords; }
+    .more::details-content {
+      height: 0;
+      opacity: 0;
+      overflow: clip;
+      overflow-clip-margin: 4px;
+      transition: height .25s var(--ease), opacity .2s ease, content-visibility .25s allow-discrete;
+    }
+    .more[open]::details-content { height: auto; opacity: 1; }
+  }
+
   /* ---------- contact ---------- */
-  .links { display: flex; flex-wrap: wrap; gap: .375rem; margin-top: 1rem; }
+  .links { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; }
   .chip {
     --c: var(--ink);
     display: inline-flex;
     align-items: center;
-    gap: .4rem;
-    padding: .375rem .75rem;
+    position: relative;
+    gap: .35rem;
+    padding: .1875rem .625rem;
     border-radius: 999px;
     border: 1px solid color-mix(in srgb, var(--c) 38%, transparent);
     background: color-mix(in srgb, var(--c) 9%, transparent);
     color: color-mix(in srgb, var(--c) 72%, var(--ink));
-    font-size: .875rem;
+    font-size: .8125rem;
     letter-spacing: -.01em;
     transition: background-color .14s, border-color .14s, transform .3s var(--ease), box-shadow .2s;
   }
-  .chip svg { width: 14px; height: 14px; color: var(--c); transition: transform .3s var(--ease); }
+  .chip svg { width: 12px; height: 12px; color: var(--c); transition: transform .3s var(--ease); }
   .chip:hover {
     background: color-mix(in srgb, var(--c) 18%, transparent);
     border-color: color-mix(in srgb, var(--c) 65%, transparent);
     transform: translateY(-1px);
   }
   .chip:hover svg { transform: scale(1.15); }
+  .chip:active { transform: scale(.97); transition-duration: .1s; }
+  /* keep the tap area generous while the chip itself stays compact */
+  .chip::after { content: ""; position: absolute; inset: -4px; border-radius: inherit; }
   .chip-solid { --c: var(--accent); background: var(--c); border-color: transparent; color: var(--on-accent); }
   .chip-solid svg { color: var(--on-accent); }
   .chip-solid:hover { background: var(--c); border-color: transparent; box-shadow: 0 4px 14px color-mix(in srgb, var(--c) 40%, transparent); }
@@ -531,18 +610,22 @@
   footer code { font-family: var(--mono); font-size: .75rem; }
 
   /* ---------- reveal ---------- */
-  .js .rv {
-    opacity: 0;
-    transform: translateY(8px);
-    filter: blur(3px);
-    transition: opacity .8s var(--ease), transform .8s var(--ease), filter .8s var(--ease);
-    transition-delay: calc(var(--i, 0) * 60ms);
+  /* an animation, so it leaves each element's own hover transitions alone */
+  @keyframes reveal { from { opacity: 0; transform: translateY(8px); filter: blur(3px); } }
+  .js .rv:not(.in) { opacity: 0; }
+  .js .rv.in { animation: reveal .5s var(--ease) calc(var(--i, 0) * 60ms) backwards; }
+  /* card contents cascade in: logo, title, description, tags */
+  @keyframes rise { from { opacity: 0; transform: translateY(6px); } }
+  .js .card.rv.in :is(.card-tile img, .card-head, .card-desc, .card-tags) {
+    animation: rise .35s var(--ease) calc(var(--i, 0) * 60ms + var(--s, 0) * 45ms) backwards;
   }
-  .js .rv.in { opacity: 1; transform: none; filter: none; }
+  .card-head { --s: 1; }
+  .card-desc { --s: 2; }
+  .card-tags { --s: 3; }
 
   @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after { animation: none !important; transition: none !important; }
-    .js .rv { opacity: 1; transform: none; filter: none; }
+    *, *::before, *::after { animation: none !important; transition: opacity .15s linear !important; }
+    .js .rv:not(.in) { opacity: 1; }
     .js .dots { clip-path: none; }
     html { scroll-behavior: auto; }
   }
@@ -559,6 +642,7 @@
   <symbol id="i-heart" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></symbol>
   <symbol id="i-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></g></symbol>
   <symbol id="i-bolt" viewBox="0 0 24 24"><path fill="currentColor" d="M13 2 4.5 13.5H11L10 22l8.5-11.5H12L13 2Z"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="m9 6 6 6-6 6"/></symbol>
   <symbol id="i-moon" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
 </svg>
 
@@ -590,9 +674,8 @@
     </div>
   </nav>
   <button type="button" class="theme-btn rv" style="--i:4" data-theme-toggle aria-label="Toggle color theme">
-    <svg class="moon" aria-hidden="true"><use href="#i-moon"/></svg>
-    <svg class="sun" aria-hidden="true"><use href="#i-sun"/></svg>
-    <span data-theme-label>Theme</span>
+    <span class="theme-icon"><svg class="moon" aria-hidden="true"><use href="#i-moon"/></svg><svg class="sun" aria-hidden="true"><use href="#i-sun"/></svg></span>
+    <span class="theme-label" data-theme-label>Theme</span>
   </button>
 </aside>
 
@@ -605,9 +688,8 @@
       <a href="#contact">Contact</a>
     </nav>
     <button type="button" class="theme-btn" data-theme-toggle aria-label="Toggle color theme">
-      <svg class="moon" aria-hidden="true"><use href="#i-moon"/></svg>
-      <svg class="sun" aria-hidden="true"><use href="#i-sun"/></svg>
-      <span>Theme</span>
+      <span class="theme-icon"><svg class="moon" aria-hidden="true"><use href="#i-moon"/></svg><svg class="sun" aria-hidden="true"><use href="#i-sun"/></svg></span>
+      <span class="theme-label">Theme</span>
     </button>
   </header>
 
@@ -625,7 +707,7 @@
       <h2 class="rv" data-text="Projects"><a href="#projects">Projects<span class="hash" aria-hidden="true">#</span></a></h2>
       <div class="projects">
         <a href="https://gimorra.vigolium.com/" class="card rv" target="_blank" rel="noopener noreferrer">
-          <span class="card-tile" style="--glow:#5b9bd5" aria-hidden="true"><img src="/assets/logos/gimorra.png" alt="" width="44" height="44" loading="lazy"></span>
+          <span class="card-tile pad" style="--glow:#6fd58a;--tile:linear-gradient(145deg,#d8f5df,#8fcfa3)" aria-hidden="true"><img src="/assets/logos/gimorra.png" alt="" width="44" height="44" loading="lazy"></span>
           <div class="card-body">
             <div class="card-head"><span class="card-name">Gimorra</span><span class="pill pill-new">New</span><span class="pill pill-prop"><svg aria-hidden="true"><use href="#i-bolt"/></svg>Proprietary</span><svg class="card-go" width="14" height="14" aria-hidden="true"><use href="#i-arrow"/></svg></div>
             <p class="card-desc">An autonomous offensive security agent.</p>
@@ -636,7 +718,7 @@
         <div class="card rv" style="--i:1">
           <span class="card-tile" style="--glow:#7ee06a" aria-hidden="true"><img src="/assets/logos/vigolium.png" alt="" width="44" height="44" loading="lazy"></span>
           <div class="card-body">
-            <div class="card-head"><a class="card-link" href="https://www.vigolium.com/" target="_blank" rel="noopener noreferrer"><span class="card-name">Vigolium</span></a><span class="repo-wrap"><a class="pill pill-star" href="https://github.com/vigolium/vigolium" target="_blank" rel="noopener noreferrer" aria-label="Vigolium on GitHub, 1.1k+ stars"><span class="star" aria-hidden="true">★</span> <span data-count="1.1">1.1k+</span></a><span class="repo-tip" aria-hidden="true"><svg aria-hidden="true"><use href="#i-github"/></svg>github.com/vigolium/vigolium</span></span><svg class="card-go" width="14" height="14" aria-hidden="true"><use href="#i-arrow"/></svg></div>
+            <div class="card-head"><a class="card-link" href="https://www.vigolium.com/" target="_blank" rel="noopener noreferrer"><span class="card-name">Vigolium</span></a><span class="repo-wrap"><a class="pill pill-star" href="https://github.com/vigolium/vigolium" target="_blank" rel="noopener noreferrer" aria-label="Vigolium on GitHub, 1.2k+ stars"><span class="star" aria-hidden="true">★</span> <span data-count>1.2k+</span></a><span class="repo-tip" aria-hidden="true"><svg aria-hidden="true"><use href="#i-github"/></svg>github.com/vigolium/vigolium</span></span><svg class="card-go" width="14" height="14" aria-hidden="true"><use href="#i-arrow"/></svg></div>
             <p class="card-desc">High-fidelity vulnerability scanner with native scan precision and agentic scan intelligence.</p>
             <p class="card-tags">vulnerability-scanner · ai · security</p>
           </div>
@@ -645,7 +727,7 @@
         <div class="card rv" style="--i:2">
           <span class="card-tile" style="--glow:#8f6bff" aria-hidden="true"><img src="/assets/logos/osmedeus.png" alt="" width="44" height="44" loading="lazy"></span>
           <div class="card-body">
-            <div class="card-head"><a class="card-link" href="https://www.osmedeus.org/" target="_blank" rel="noopener noreferrer"><span class="card-name">Osmedeus</span></a><span class="repo-wrap"><a class="pill pill-star" href="https://github.com/j3ssie/osmedeus" target="_blank" rel="noopener noreferrer" aria-label="Osmedeus on GitHub, 6.6k+ stars"><span class="star" aria-hidden="true">★</span> <span data-count="6.6">6.6k+</span></a><span class="repo-tip" aria-hidden="true"><svg aria-hidden="true"><use href="#i-github"/></svg>github.com/j3ssie/osmedeus</span></span><svg class="card-go" width="14" height="14" aria-hidden="true"><use href="#i-arrow"/></svg></div>
+            <div class="card-head"><a class="card-link" href="https://www.osmedeus.org/" target="_blank" rel="noopener noreferrer"><span class="card-name">Osmedeus</span></a><span class="repo-wrap"><a class="pill pill-star" href="https://github.com/j3ssie/osmedeus" target="_blank" rel="noopener noreferrer" aria-label="Osmedeus on GitHub, 6.7k+ stars"><span class="star" aria-hidden="true">★</span> <span data-count>6.7k+</span></a><span class="repo-tip" aria-hidden="true"><svg aria-hidden="true"><use href="#i-github"/></svg>github.com/j3ssie/osmedeus</span></span><svg class="card-go" width="14" height="14" aria-hidden="true"><use href="#i-arrow"/></svg></div>
             <p class="card-desc">A Modern Orchestration Engine for Security.</p>
             <p class="card-tags">automation · orchestration · ai · attack-surface-management</p>
           </div>
@@ -653,17 +735,17 @@
         </div>
         <div class="projects-pair">
           <a href="https://github.com/jaeles-project/jaeles" class="card rv" style="--i:3" target="_blank" rel="noopener noreferrer">
-            <span class="card-tile pad" style="--glow:#4fb6e3" aria-hidden="true"><img src="/assets/logos/jaeles.png" alt="" width="44" height="44" loading="lazy"></span>
+            <span class="card-tile pad" style="--glow:#4fb6e3;--tile:linear-gradient(145deg,#3f83ad,#1d4560)" aria-hidden="true"><img src="/assets/logos/jaeles-dark.png" alt="" width="44" height="44" loading="lazy"></span>
             <div class="card-body">
-              <div class="card-head"><span class="card-name">Jaeles</span><span class="pill pill-star"><span class="star" aria-hidden="true">★</span> <span data-count="2.3">2.3k+</span></span><svg class="card-go" width="14" height="14" aria-hidden="true"><use href="#i-arrow"/></svg></div>
+              <div class="card-head"><span class="card-name">Jaeles</span><span class="pill pill-star"><span class="star" aria-hidden="true">★</span> <span data-count>2.3k+</span></span><svg class="card-go" width="14" height="14" aria-hidden="true"><use href="#i-arrow"/></svg></div>
               <p class="card-desc">The Swiss Army knife for automated Web Application Testing.</p>
             </div>
             <img class="watermark" src="/assets/logos/jaeles.png" alt="" aria-hidden="true" loading="lazy">
           </a>
           <a href="https://github.com/j3ssie/metabigor" class="card rv" style="--i:4" target="_blank" rel="noopener noreferrer">
-            <span class="card-tile pad" style="--glow:#4fb6e3" aria-hidden="true"><img src="/assets/logos/metabigor.png" alt="" width="44" height="44" loading="lazy"></span>
+            <span class="card-tile pad" style="--glow:#4fb6e3;--tile:linear-gradient(145deg,#3c8797,#1b4652)" aria-hidden="true"><img src="/assets/logos/metabigor.png" alt="" width="44" height="44" loading="lazy"></span>
             <div class="card-body">
-              <div class="card-head"><span class="card-name">Metabigor</span><span class="pill pill-star"><span class="star" aria-hidden="true">★</span> <span data-count="1.8">1.8k+</span></span><svg class="card-go" width="14" height="14" aria-hidden="true"><use href="#i-arrow"/></svg></div>
+              <div class="card-head"><span class="card-name">Metabigor</span><span class="pill pill-star"><span class="star" aria-hidden="true">★</span> <span data-count>1.8k+</span></span><svg class="card-go" width="14" height="14" aria-hidden="true"><use href="#i-arrow"/></svg></div>
               <p class="card-desc">OSINT power without API key hassle.</p>
             </div>
             <img class="watermark" src="/assets/logos/metabigor.png" alt="" aria-hidden="true" loading="lazy">
@@ -695,6 +777,22 @@
         <a class="chip c-yellow" href="https://docs.osmedeus.org/sponsor" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#i-heart"/></svg>Other methods</a>
       </div>
     </section>
+
+    <!-- collapsed by default; the text stays in the page for search engines and agents -->
+    <section id="achievements">
+      <details class="more rv">
+        <summary><h2>Achievements</h2><svg class="chev" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+        <ul>
+          <li>Reached <a class="inline-link" href="https://x.com/j3ssie/status/2133078324738150723" target="_blank" rel="noopener noreferrer">#2 on Bugcrowd globally</a> within 2 weeks in December 2026 with <a class="inline-link" href="https://gimorra.vigolium.com/" target="_blank" rel="noopener noreferrer">Gimorra</a>, an autonomous agent.</li>
+          <li>Presented at <a class="inline-link" href="https://www.blackhat.com/asia-23/arsenal/schedule/#build-your-own-reconnaissance-system-with-osmedeus-workflow-engine-31002" target="_blank" rel="noopener noreferrer">Black Hat Asia Arsenal 2023</a>, showing how to build a custom attack surface mapping system with my open-source project <a class="inline-link" href="https://github.com/j3ssie/osmedeus" target="_blank" rel="noopener noreferrer">Osmedeus</a>.</li>
+          <li>Authored a custom BCheck (Burp Suite scan check) <a class="inline-link" href="https://x.com/Burp_Suite/status/1760304688417632618" target="_blank" rel="noopener noreferrer">featured by PortSwigger</a>, included in the official <a class="inline-link" href="https://portswigger.net/blog/whats-new-with-bchecks" target="_blank" rel="noopener noreferrer">BChecks</a> community catalog.</li>
+          <li>Recognized by the U.S. Department of Defense Vulnerability Disclosure Program (VDP) as <a class="inline-link" href="https://x.com/DC3VDP/status/1170040288494141442" target="_blank" rel="noopener noreferrer">Researcher of the Month (Aug 2019)</a>.</li>
+          <li>Top P1 researcher on <a class="inline-link" href="https://bugcrowd.com/h/j3ssie" target="_blank" rel="noopener noreferrer">Bugcrowd</a> in <a class="inline-link" href="https://www.bugcrowd.com/blog/congratulations-to-our-top-p1-researchers-in-q3-2019/" target="_blank" rel="noopener noreferrer">Q3 2019</a> and Q2 2020.</li>
+          <li>Ranked among the top 3 researchers in Vietnam on <a class="inline-link" href="https://hackerone.com/j3ssie" target="_blank" rel="noopener noreferrer">HackerOne</a> in <a class="inline-link" href="https://hackerone.com/leaderboard/country?year=2021" target="_blank" rel="noopener noreferrer">2021</a>.</li>
+          <li>Identified and responsibly disclosed vulnerabilities in <a class="inline-link" href="https://www.jenkins.io/security/advisory/2020-01-15/" target="_blank" rel="noopener noreferrer">Jenkins (CVE-2020-2096)</a> and <a class="inline-link" href="https://github.com/esm-dev/esm.sh/security/advisories/GHSA-49pv-gwxp-532r" target="_blank" rel="noopener noreferrer">esm.sh (CVE-2025-59341, CVE-2025-59342)</a>.</li>
+        </ul>
+      </details>
+    </section>
   </main>
 
   <footer>
@@ -706,10 +804,11 @@
 <script>
 (function () {
   var root = document.documentElement;
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var reduceMq = window.matchMedia('(prefers-reduced-motion: reduce)');
   var darkMq = window.matchMedia('(prefers-color-scheme: dark)');
 
   /* theme */
+  var wipes = 0;
   function effective() {
     var t = root.getAttribute('data-theme');
     return t || (darkMq.matches ? 'dark' : 'light');
@@ -721,50 +820,101 @@
   document.querySelectorAll('[data-theme-toggle]').forEach(function (btn) {
     btn.addEventListener('click', function () {
       var next = effective() === 'dark' ? 'light' : 'dark';
-      root.setAttribute('data-theme', next);
       try { localStorage.setItem('theme', next); } catch (e) {}
-      label();
+      function apply() {
+        root.setAttribute('data-theme', next);
+        label();
+      }
+      if (!document.startViewTransition || reduceMq.matches) { apply(); return; }
+
+      /* spread the new theme from the centre of the toggle's icon */
+      var box = btn.querySelector('.theme-icon').getBoundingClientRect();
+      var x = box.left + box.width / 2, y = box.top + box.height / 2;
+      var radius = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
+      var id = ++wipes;
+      root.classList.add('theme-wipe');
+      var vt = document.startViewTransition(apply);
+      vt.ready.then(function () {
+        root.animate(
+          { clipPath: ['circle(0 at ' + x + 'px ' + y + 'px)', 'circle(' + radius + 'px at ' + x + 'px ' + y + 'px)'] },
+          { duration: 400, easing: 'cubic-bezier(.4, 0, .2, 1)', pseudoElement: '::view-transition-new(root)' }
+        );
+      }).catch(function () {});
+      vt.finished.finally(function () { if (id === wipes) root.classList.remove('theme-wipe'); });
     });
   });
   darkMq.addEventListener && darkMq.addEventListener('change', label);
   label();
 
-  /* star count-up */
-  function countUp(el) {
-    var target = parseFloat(el.getAttribute('data-count'));
-    var dec = String(target).indexOf('.') > -1 ? 1 : 0;
-    if (reduce) return;
-    var start = performance.now(), dur = 1100;
-    function frame(now) {
-      var p = Math.min(1, (now - start) / dur);
-      var e = 1 - Math.pow(2, -10 * p);
-      el.textContent = (target * (p === 1 ? 1 : e)).toFixed(dec) + 'k+';
-      if (p < 1) requestAnimationFrame(frame);
-    }
-    el.textContent = (0).toFixed(dec) + 'k+';
-    requestAnimationFrame(frame);
+  /* star counts roll up like an odometer, then settle back to plain text */
+  var ease = getComputedStyle(root).getPropertyValue('--ease').trim();
+  function rollUp(el) {
+    if (!el.animate) return;
+    var text = el.textContent, runs = [];
+    el.textContent = '';
+    text.split('').forEach(function (ch) {
+      if (ch < '0' || ch > '9') { el.appendChild(document.createTextNode(ch)); return; }
+      var cell = document.createElement('span'), digit = document.createElement('i'), col = document.createElement('b');
+      cell.className = 'roll';
+      digit.textContent = ch;
+      col.textContent = '0\n1\n2\n3\n4\n5\n6\n7\n8\n9';
+      col.setAttribute('aria-hidden', 'true');
+      cell.appendChild(digit);
+      cell.appendChild(col);
+      el.appendChild(cell);
+      runs.push(col.animate(
+        { transform: ['translateY(0)', 'translateY(' + ch * -10 + '%)'] },
+        { duration: 700 + runs.length * 150, delay: 150, easing: ease, fill: 'both' }
+      ).finished);
+    });
+    Promise.all(runs).finally(function () { el.textContent = text; });
   }
+
+  /* tooltips: short delay on the first, none while the pointer stays in the list */
+  var list = document.querySelector('.projects');
+  list.addEventListener('transitionstart', function (e) {
+    if (e.target.matches('.repo-wrap:hover .repo-tip')) list.classList.add('tips-warm');
+  });
+  list.addEventListener('mouseleave', function () { list.classList.remove('tips-warm'); });
 
   /* reveal on scroll */
   var items = document.querySelectorAll('.rv, .dots');
-  if (!('IntersectionObserver' in window) || reduce) {
+  if (!('IntersectionObserver' in window) || reduceMq.matches) {
     items.forEach(function (el) { el.classList.add('in'); });
   } else {
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
         if (!en.isIntersecting) return;
         en.target.classList.add('in');
-        en.target.querySelectorAll('[data-count]').forEach(countUp);
+        en.target.querySelectorAll('[data-count]').forEach(rollUp);
         io.unobserve(en.target);
       });
     }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
     items.forEach(function (el) { io.observe(el); });
   }
 
+  /* a direct link to #achievements opens it */
+  function openFromHash() {
+    if (location.hash === '#achievements') document.querySelector('.more').open = true;
+  }
+  window.addEventListener('hashchange', openFromHash);
+  openFromHash();
+
   /* active section in sidebar */
   var navLinks = document.querySelectorAll('[data-nav]');
   var sections = document.querySelectorAll('[data-section]');
   var ticking = false;
+  var nav = document.querySelector('.nav');
+  var dot = document.createElement('span');
+  dot.className = 'nav-dot';
+  dot.setAttribute('aria-hidden', 'true');
+  nav.appendChild(dot);
+  function moveDot(link) {
+    var y = link.offsetHeight / 2;
+    for (var el = link; el && el !== nav; el = el.offsetParent) y += el.offsetTop;
+    dot.style.transform = 'translateY(' + y + 'px)';
+  }
+  var active;
   function syncNav() {
     ticking = false;
     var current = sections[0].id;
@@ -772,9 +922,18 @@
     var atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
     if (atBottom) current = sections[sections.length - 1].id;
     else if (window.scrollY > 8) sections.forEach(function (s) { if (s.getBoundingClientRect().top <= line) current = s.id; });
-    navLinks.forEach(function (a) { a.setAttribute('aria-current', a.getAttribute('data-nav') === current ? 'true' : 'false'); });
+    if (current === active) return;
+    active = current;
+    navLinks.forEach(function (a) {
+      var on = a.getAttribute('data-nav') === current;
+      a.setAttribute('aria-current', on ? 'true' : 'false');
+      if (on) moveDot(a);
+    });
   }
   window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(syncNav); } }, { passive: true });
+  function remeasure() { active = null; syncNav(); }
+  window.addEventListener('resize', remeasure);
+  document.fonts && document.fonts.ready.then(remeasure);
   syncNav();
 
 })();
